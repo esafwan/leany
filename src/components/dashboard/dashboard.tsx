@@ -24,14 +24,19 @@ import {
     filterIssues,
     groupIssuesByStatus,
 } from '@/lib/data'
+import { FilterPanel, type FilterState } from './filter-panel'
 
 export function Dashboard() {
     const [filter, setFilter] = useState<IssueFilter>('active')
     const [viewMode, setViewMode] = useState<ViewMode>('list')
     const [displayOpen, setDisplayOpen] = useState(false)
+    const [filterOpen, setFilterOpen] = useState(false)
+    const [filterState, setFilterState] = useState<FilterState>({ priority: [], status: [], labels: [] })
 
     const filtered = filterIssues(ALL_ISSUES, filter)
     const grouped = groupIssuesByStatus(filtered)
+
+    const activeFilterCount = Object.values(filterState).reduce((sum, arr) => sum + arr.length, 0)
 
     return (
         <div className="flex-1 flex flex-col h-full">
@@ -49,9 +54,26 @@ export function Dashboard() {
                 </div>
 
                 <div className="flex items-center gap-1">
-                    <Button variant="ghost" size="sm" className="h-7 text-[var(--text-muted)] gap-1.5 hover:text-[var(--text-primary)]">
-                        <Filter className="w-3.5 h-3.5" /> Filter
-                    </Button>
+                    <div className="relative">
+                        <Button
+                            variant="ghost"
+                            size="sm"
+                            className={`h-7 gap-1.5 ${filterOpen || activeFilterCount > 0 ? 'text-[var(--text-primary)]' : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'}`}
+                            onClick={() => setFilterOpen(!filterOpen)}
+                        >
+                            <Filter className="w-3.5 h-3.5" /> Filter
+                            {activeFilterCount > 0 && (
+                                <span className="ml-0.5 inline-flex items-center justify-center min-w-[16px] h-[16px] bg-[var(--accent-indigo)] text-white text-[9px] font-bold rounded-full px-1">{activeFilterCount}</span>
+                            )}
+                        </Button>
+                        {filterOpen && (
+                            <FilterPanel
+                                filters={filterState}
+                                onFiltersChange={setFilterState}
+                                onClose={() => setFilterOpen(false)}
+                            />
+                        )}
+                    </div>
                     <div className="w-px h-4 bg-[var(--border-subtle)]" />
                     <div className="relative">
                         <Button
