@@ -241,7 +241,7 @@ export function FilterPanel({ filters, onFiltersChange, onClose }: FilterPanelPr
     return (
         <>
             <div className="fixed inset-0 z-40" onClick={onClose} />
-            <div className="absolute right-0 top-9 z-50">
+            <div className="absolute right-0 top-9 z-50 animate-in fade-in slide-in-from-top-1 zoom-in-95 duration-100 ease-out fill-mode-forwards">
                 <CascadingMenu
                     items={menuItems}
                     openSubmenuId={openSubmenuId}

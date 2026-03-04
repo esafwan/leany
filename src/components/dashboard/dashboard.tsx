@@ -225,7 +225,7 @@ function BoardCard({ issue }: { issue: Issue }) {
     const PriorityIcon = priority.icon
 
     return (
-        <div className="bg-[var(--bg-elevated)] border border-[var(--border-subtle)] rounded-[var(--radius-md)] p-3 hover:border-[var(--border-strong)] transition-colors cursor-default group shadow-[var(--shadow-sm)]">
+        <div className="bg-[var(--bg-elevated)] border border-[var(--border-subtle)] rounded-[var(--radius-md)] p-3 hover:border-[var(--border-strong)] transition-colors duration-200 cursor-default group shadow-[var(--shadow-sm)]">
             <div className="flex items-start justify-between gap-2 mb-2">
                 <span className="font-mono text-[11px] text-[var(--text-muted)]">{issue.id}</span>
                 <div className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">

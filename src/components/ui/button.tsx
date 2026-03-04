@@ -9,15 +9,19 @@ const buttonVariants = cva(
         variants: {
             variant: {
                 default:
-                    "bg-white text-[#191a1b] shadow-sm hover:bg-gray-50 border border-black/10 dark:bg-[#1c1d21] dark:text-white dark:border-white/10 dark:hover:bg-[#23252a]",
+                    "bg-[var(--bg-elevated)] text-[var(--text-primary)] shadow-sm hover:bg-[var(--bg-hover)] border border-[var(--border-strong)]",
+                primary:
+                    "bg-[var(--accent-indigo)] hover:bg-[var(--accent-indigo-hover)] text-white border-0 shadow-sm",
+                secondary:
+                    "bg-[var(--bg-app)] text-[var(--text-primary)] shadow-sm hover:bg-[var(--bg-hover)] border border-[var(--border-subtle)]",
+                danger:
+                    "bg-red-500 text-white shadow-sm hover:bg-red-600 border-0",
                 destructive:
                     "bg-red-500 text-white shadow-sm hover:bg-red-500/90",
                 outline:
-                    "border border-border bg-transparent shadow-sm hover:bg-accent hover:text-accent-foreground",
-                secondary:
-                    "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
-                ghost: "hover:bg-accent hover:text-accent-foreground",
-                link: "text-primary underline-offset-4 hover:underline",
+                    "border border-[var(--border-strong)] bg-transparent shadow-sm hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]",
+                ghost: "hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]",
+                link: "text-[var(--accent-indigo)] underline-offset-4 hover:underline",
             },
             size: {
                 default: "h-7 px-3 py-1",

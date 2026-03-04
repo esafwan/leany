@@ -194,7 +194,7 @@ function SubmenuPanel({
         : 'left-full top-0 ml-1'
 
     return (
-        <div className={`absolute ${positionClass} z-50 w-[200px] bg-[var(--bg-elevated)] border border-[var(--border-strong)] rounded-[var(--radius-md)] shadow-[var(--shadow-dropdown)] py-1`}>
+        <div className={`absolute ${positionClass} z-50 w-[200px] bg-[var(--bg-elevated)] border border-[var(--border-strong)] rounded-[var(--radius-md)] shadow-[var(--shadow-dropdown)] py-1 animate-in fade-in zoom-in-95 duration-100 ease-out fill-mode-forwards`}>
             {/* Optional search input */}
             {searchable && (
                 <div className="px-2 pb-1">

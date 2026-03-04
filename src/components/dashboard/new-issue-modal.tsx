@@ -1,3 +1,4 @@
+import { toast } from 'sonner'
 import { useEffect, useState } from 'react'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
@@ -17,6 +18,11 @@ export function NewIssueModal() {
         document.addEventListener("keydown", down)
         return () => document.removeEventListener("keydown", down)
     }, [])
+
+    const handleCreate = () => {
+        setOpen(false)
+        toast.success('Issue created')
+    }
 
     return (
         <Dialog open={open} onOpenChange={setOpen}>
@@ -61,8 +67,8 @@ export function NewIssueModal() {
                             Create more
                         </label>
                         <Button
-                            onClick={() => setOpen(false)}
-                            className="bg-[var(--accent-indigo)] hover:bg-[var(--accent-indigo-hover)] text-white font-semibold text-[13px] px-4 h-7 shadow-sm border-0 rounded-[var(--radius-sm)]"
+                            variant="primary"
+                            onClick={handleCreate}
                         >
                             Create issue
                         </Button>

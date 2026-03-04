@@ -350,7 +350,7 @@ export function InboxPage() {
                     </div>
 
                     {/* ─── Right: Metadata Sidebar ─── */}
-                    <div className="w-[260px] shrink-0 border-l border-[var(--border-subtle)] bg-[var(--bg-app)] h-full overflow-y-auto">
+                    <div className="w-[320px] shrink-0 border-l border-[var(--border-subtle)] bg-[var(--bg-app)] h-full overflow-y-auto">
                         {/* Issue ID header */}
                         <div className="h-[44px] flex items-center justify-between px-4 border-b border-[var(--border-subtle)]">
                             <span className="font-mono text-[12px] text-[var(--text-muted)]">{selectedItem.issueId}</span>
